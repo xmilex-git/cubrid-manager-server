@@ -112,7 +112,7 @@ elif [ -f "$cubrid_dir/CMakeLists.txt" ] && [ -d "$cubrid_dir/src/cm_common" ]; 
     [ -f "$candidate" ] || continue
     d=$(dirname "$candidate")
     # Skip a build directory that has not been built.
-    if [ "$(cache_home "$d")" = "$cubrid_src" ] && [ -e "$d/cs/libcubridcs.so" ]; then
+    if [ "$(cache_home "$d")" = "$cubrid_src" ] && [ -e "$d/cm_common/libcmdep.so" ]; then
       cubrid_build="$d"
       break
     fi
@@ -137,9 +137,8 @@ for h in "$cubrid_src/src/cm_common/cm_dep.h" "$cubrid_src/src/cm_common/cm_stat
   fi
 done
 
-cubrid_lib_dir="$cubrid_build/cs;$cubrid_build/cm_common"
-for l in "$cubrid_build/cs/libcubridcs.so" "$cubrid_build/cm_common/libcmdep.so" \
-         "$cubrid_build/cm_common/libcmstat.so"; do
+cubrid_lib_dir="$cubrid_build/cm_common"
+for l in "$cubrid_build/cm_common/libcmdep.so" "$cubrid_build/cm_common/libcmstat.so"; do
   if [ ! -e "$l" ]; then
     echo "$progname: $l is missing - build CUBRID first." >&2
     exit 1

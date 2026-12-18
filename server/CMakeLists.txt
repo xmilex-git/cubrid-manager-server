@@ -106,10 +106,9 @@ if(CMS_STANDALONE)
   set(CMS_CUBRID_INCLUDES ${CUBRID_INCLUDE_DIR})
   set(CMS_OPENSSL_INCLUDES ${OPENSSL_INCLUDE_DIR})
   set(CMS_OPENSSL_LIBS ${OPENSSL_LIBRARIES})
-  find_library(CMS_CUBRIDCS_LIB NAMES cubridcs PATHS ${CUBRID_LIB_DIR} NO_DEFAULT_PATH REQUIRED)
   find_library(CMS_CMDEP_LIB NAMES cmdep PATHS ${CUBRID_LIB_DIR} NO_DEFAULT_PATH REQUIRED)
   find_library(CMS_CMSTAT_LIB NAMES cmstat PATHS ${CUBRID_LIB_DIR} NO_DEFAULT_PATH REQUIRED)
-  set(CMS_CUBRID_LIBS ${CMS_CUBRIDCS_LIB} ${CMS_CMDEP_LIB} ${CMS_CMSTAT_LIB})
+  set(CMS_CUBRID_LIBS ${CMS_CMDEP_LIB} ${CMS_CMSTAT_LIB})
   message(STATUS "CUBRID headers: ${CMS_CUBRID_INCLUDES}")
   message(STATUS "CUBRID libraries: ${CMS_CUBRID_LIBS}")
   message(STATUS "OpenSSL: ${CMS_OPENSSL_LIBS}")
@@ -124,7 +123,7 @@ else()
     list(APPEND CMS_CUBRID_INCLUDES ${header_dir})
   endforeach()
   list(REMOVE_DUPLICATES CMS_CUBRID_INCLUDES)
-  set(CMS_CUBRID_LIBS cubridcs cmdep cmstat)
+  set(CMS_CUBRID_LIBS cmdep cmstat)
   set(CMS_OPENSSL_INCLUDES ${LIBOPENSSL_INCLUDES})
   set(CMS_OPENSSL_LIBS ${LIBOPENSSL_LIBS})
 endif()
@@ -226,8 +225,7 @@ target_include_directories(cub_manager PRIVATE
 # OpenSSL is linked here rather than borrowed from libcubridcs, which used to export its
 # bundled copy and no longer does. This also means the manager is compiled against the
 # headers of the very library it links, which was not the case before.
-# ${CMAKE_DL_LIBS} is for the static libcrypto, which calls dlopen/dlclose. In-tree it
-# comes along with libcubridcs; a standalone build has to ask for it.
+# ${CMAKE_DL_LIBS} is for the static libcrypto, which calls dlopen/dlclose.
 target_link_libraries(cub_manager PRIVATE
   ${CMS_CUBRID_LIBS} ${CMS_EXTERNAL_LIBS} ${CMS_OPENSSL_LIBS}
   Threads::Threads ${CMAKE_DL_LIBS} rt)
