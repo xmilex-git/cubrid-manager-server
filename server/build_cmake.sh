@@ -137,7 +137,7 @@ for h in "$cubrid_src/src/cm_common/cm_dep.h" "$cubrid_src/src/cm_common/cm_stat
   fi
 done
 
-cubrid_lib_dir="$cubrid_build/cm_common"
+cubrid_lib_dir="$cubrid_build/cm_common;$cubrid_build/broker;$cubrid_build/sa;$cubrid_build/cubrid-cci/cci;$cubrid_build"
 for l in "$cubrid_build/cm_common/libcmdep.so" "$cubrid_build/cm_common/libcmstat.so"; do
   if [ ! -e "$l" ]; then
     echo "$progname: $l is missing - build CUBRID first." >&2
